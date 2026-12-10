@@ -1,0 +1,85 @@
+:root {
+  --hud: #7fdcff;
+  --hud-dim: #2b6f86;
+  --hud-warn: #ffb454;
+  --hud-bad: #ff5d5d;
+  --bg: #010810;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+body { font-family: "SF Mono", "Cascadia Code", "Consolas", monospace; color: var(--hud); }
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+.hidden { display: none !important; }
+
+/* ---------- boot ---------- */
+#boot {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 120%, #04223a 0%, #010a14 55%, #000 100%);
+  cursor: pointer;
+  transition: opacity 1.2s ease;
+}
+#boot.fade { opacity: 0; pointer-events: none; }
+#boot-inner { text-align: center; }
+#boot-logo {
+  font-size: clamp(42px, 9vw, 96px); letter-spacing: 0.35em; font-weight: 700;
+  color: #bfefff; text-shadow: 0 0 24px #35c8ff, 0 0 90px #0a5f86;
+  animation: pulse 3.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 0.85; } 50% { opacity: 1; text-shadow: 0 0 34px #55d8ff, 0 0 120px #0a7fb0; } }
+#boot-sub { margin-top: 10px; font-size: 13px; letter-spacing: 0.5em; color: #4d9dbb; }
+#boot-load { width: 320px; height: 3px; margin: 34px auto 10px; background: #06283c; border-radius: 2px; overflow: hidden; }
+#boot-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #1899c9, #7fdcff); transition: width 0.3s; }
+#boot-status { font-size: 11px; color: #3d7d99; letter-spacing: 0.2em; min-height: 16px; }
+#boot-hint { margin-top: 26px; font-size: 12px; color: #6fc4e0; letter-spacing: 0.3em; animation: blink 1.6s step-end infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; z-index: 20; pointer-events: none; font-size: 12px; }
+#hud-top { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); text-align: center; }
+#hud-depth { font-size: 34px; font-weight: 700; color: #d7f6ff; text-shadow: 0 0 14px rgba(80,200,255,0.55); }
+#hud-depth .unit { font-size: 15px; margin-left: 4px; color: #6fc4e0; }
+#hud-zone { font-size: 11px; letter-spacing: 0.45em; color: #58a8c6; margin-top: 2px; }
+
+#hud-left, #hud-right { position: absolute; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; }
+#hud-left { left: 20px; }
+#hud-right { right: 20px; text-align: right; }
+.gauge { display: flex; align-items: center; gap: 8px; }
+.gauge label { width: 52px; font-size: 10px; letter-spacing: 0.18em; color: #58a8c6; }
+#hud-right .gauge { flex-direction: row-reverse; }
+#hud-right .gauge label { text-align: right; }
+.bar { width: 120px; height: 6px; background: rgba(20,70,95,0.5); border: 1px solid rgba(90,190,230,0.25); border-radius: 3px; overflow: hidden; }
+.bar > div { height: 100%; width: 100%; background: linear-gradient(90deg, #17a3d8, #7fdcff); transition: width 0.25s; }
+.bar.cold > div { background: linear-gradient(90deg, #2f6fe0, #7fd4ff); }
+.bar.warn > div { background: linear-gradient(90deg, #d8862a, #ffc46a); }
+.gauge span { font-size: 11px; color: #9fe4ff; min-width: 34px; }
+#hud-right .gauge span { text-align: left; }
+
+#hud-compass { position: absolute; top: 86px; left: 50%; transform: translateX(-50%); width: 260px; height: 18px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
+#compass-tape { position: absolute; top: 0; left: 0; height: 100%; white-space: nowrap; font-size: 10px; color: #4d9dbb; letter-spacing: 2px; }
+#compass-needle { position: absolute; top: 0; left: 50%; width: 2px; height: 100%; background: #ffb454; transform: translateX(-50%); box-shadow: 0 0 6px #ffb454; }
+
+#hud-sonar { position: absolute; right: 22px; bottom: 22px; text-align: center; }
+#sonar-canvas { width: 150px; height: 150px; border-radius: 50%; border: 1px solid rgba(90,190,230,0.3); background: rgba(2,20,32,0.55); }
+#sonar-label { font-size: 9px; letter-spacing: 0.4em; color: #58a8c6; margin-top: 4px; }
+
+#hud-msg { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); font-size: 14px; letter-spacing: 0.2em;
+  color: #d7f6ff; text-shadow: 0 0 12px rgba(80,200,255,0.6); opacity: 0; transition: opacity 0.4s; text-align: center; max-width: 70vw; }
+#hud-msg.show { opacity: 1; }
+
+#hud-crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 18px; color: rgba(160,225,255,0.5); }
+
+#hud-bottom { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: 0.14em; color: #3d7d99; white-space: nowrap; }
+
+/* ---------- codex ---------- */
+#codex { position: fixed; inset: 0; z-index: 40; background: rgba(1,8,16,0.88); display: flex; align-items: center; justify-content: center; }
+#codex-inner { width: min(680px, 90vw); max-height: 80vh; overflow: auto; border: 1px solid rgba(90,190,230,0.3); padding: 26px 30px; background: rgba(3,18,30,0.9); }
+#codex h2 { letter-spacing: 0.4em; font-size: 16px; color: #9fe4ff; margin-bottom: 18px; }
+.codex-entry { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed rgba(90,190,230,0.2); }
+.codex-entry b { color: #d7f6ff; letter-spacing: 0.1em; }
+.codex-entry .seen { color: #58a8c6; font-size: 10px; letter-spacing: 0.2em; }
+.codex-entry p { color: #8fc9de; font-size: 12px; line-height: 1.5; margin-top: 4px; }
+#codex-close { margin-top: 10px; font-size: 10px; color: #3d7d99; letter-spacing: 0.3em; text-align: center; }

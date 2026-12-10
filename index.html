@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ABYSSAL — Deep Ocean Exploration</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- Boot / title screen -->
+<div id="boot">
+  <div id="boot-inner">
+    <div id="boot-logo">ABYSSAL</div>
+    <div id="boot-sub">DEEP OCEAN EXPLORATION PROGRAM</div>
+    <div id="boot-load"><div id="boot-bar"></div></div>
+    <div id="boot-status">initializing…</div>
+    <div id="boot-hint">click to dive</div>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <div id="hud-depth"><span id="depth-val">0</span><span class="unit">m</span></div>
+    <div id="hud-zone">SURFACE</div>
+  </div>
+  <div id="hud-left">
+    <div class="gauge"><label>HULL</label><div class="bar"><div id="g-hull"></div></div><span id="v-hull">100</span></div>
+    <div class="gauge"><label>PWR</label><div class="bar"><div id="g-pwr"></div></div><span id="v-pwr">100</span></div>
+    <div class="gauge"><label>O₂</label><div class="bar"><div id="g-o2"></div></div><span id="v-o2">100</span></div>
+    <div class="gauge"><label>TEMP</label><div class="bar cold"><div id="g-temp"></div></div><span id="v-temp">18°</span></div>
+  </div>
+  <div id="hud-right">
+    <div class="gauge"><label>THRUST</label><div class="bar"><div id="g-thr"></div></div></div>
+    <div class="gauge"><label>SPD</label><div class="bar"><div id="g-spd"></div></div><span id="v-spd">0.0</span></div>
+    <div class="gauge"><label>PRESS</label><div class="bar warn"><div id="g-pres"></div></div><span id="v-pres">1.0</span></div>
+  </div>
+  <div id="hud-compass"><div id="compass-tape"></div><div id="compass-needle"></div></div>
+  <div id="hud-sonar"><canvas id="sonar-canvas" width="180" height="180"></canvas><div id="sonar-label">SONAR</div></div>
+  <div id="hud-msg"></div>
+  <div id="hud-crosshair">+</div>
+  <div id="hud-bottom">
+    <span id="ctrl-hint">WASD move · SPACE up · C down · Q/E yaw · F floodlights · X sonar · V camera · SHIFT boost</span>
+  </div>
+</div>
+
+<!-- Dive log / creature codex -->
+<div id="codex" class="hidden">
+  <div id="codex-inner">
+    <h2>FIELD LOG</h2>
+    <div id="codex-list"></div>
+    <div id="codex-close">press TAB to close</div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
